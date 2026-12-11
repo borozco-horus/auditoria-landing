@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe de muestra: auditoría exprés de landing page (anonimizado)</title>
+<meta name="description" content="Informe real de auditoría de una landing page, con el nombre y los datos identificables quitados: resumen, 16 hallazgos priorizados, 5 correcciones de mayor impacto y método.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#ffffff;--bg-alt:#f4f6fb;--fg:#0f172a;--muted:#475569;--line:#d5dbe7;
+  --accent:#1d4ed8;--on-accent:#ffffff;--accent-soft:#e8eefc;--card:#ffffff;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b1220;--bg-alt:#111a2e;--fg:#e5e9f2;--muted:#a8b3c7;--line:#26324a;
+    --accent:#7aa7ff;--on-accent:#0b1220;--accent-soft:#16233f;--card:#111a2e;
+    --shadow:none;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:0}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.9rem;padding-bottom:.9rem}
+.brand{font-weight:700;color:var(--fg);text-decoration:none;letter-spacing:-.01em}
+nav a{margin-left:1rem;color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--fg);text-decoration:underline}
+section{padding:3rem 0}
+section.alt{background:var(--bg-alt)}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em;margin:0 0 .75rem}
+h1{font-size:clamp(1.9rem,7vw,3rem)}
+h2{font-size:clamp(1.5rem,5vw,2.1rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1rem}
+.lead{font-size:1.2rem;color:var(--muted);max-width:42rem}
+.eyebrow{display:inline-block;font-size:.85rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:.25rem .7rem;border-radius:999px;margin-bottom:1rem}
+.hero{padding:2.5rem 0 2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.6rem 1.25rem;border-radius:.6rem;font:inherit;font-weight:600;text-decoration:none;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1.25rem;box-shadow:var(--shadow)}
+.note{font-size:.95rem;color:var(--muted)}
+.guarantee{border-left:4px solid var(--accent);background:var(--accent-soft);padding:1rem 1.25rem;border-radius:.4rem;margin:1.25rem 0}
+.guarantee p{margin:0}
+ol.plain,ul.plain{padding-left:1.3rem;margin:0}
+ol.plain li,ul.plain li{margin-bottom:.8rem}
+code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--accent-soft);padding:.05em .3em;border-radius:.25rem;overflow-wrap:anywhere}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:.7rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:60rem;font-size:.92rem}
+th,td{text-align:left;vertical-align:top;padding:.7rem .8rem;border-bottom:1px solid var(--line)}
+thead th{background:var(--bg-alt);position:sticky;top:0;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap}
+.pill{display:inline-block;padding:.05rem .55rem;border-radius:999px;font-weight:600;font-size:.85rem;background:var(--accent-soft);color:var(--fg)}
+@media (max-width:47.99rem){
+  .tw{overflow:visible;border:0;background:transparent}
+  table,thead,tbody,tr,th,td{display:block;min-width:0;width:100%}
+  thead{position:absolute;left:-999px}
+  tr{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:.4rem 1rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+  td{border:0;padding:.45rem 0}
+  td::before{content:attr(data-l);display:block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  td:first-child{white-space:normal;font-size:1.1rem}
+  td:first-child::before{display:none}
+}
+.cta-row{margin:1.25rem 0 0}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.95rem}
+footer p{margin:0 0 .5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Auditoría exprés</a>
+    <nav aria-label="Principal">
+      <a href="index.html#paquetes">Paquetes</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Informe de muestra</span>
+    <h1>Auditoría exprés de la landing page de un negocio</h1>
+    <div class="guarantee">
+      <p><strong>Nota sobre esta muestra.</strong> Es un informe real, entregado para un sitio real. Quité el nombre del negocio, su dominio y cualquier dato que permita identificarlo o ubicarlo, y cambié la redacción de los textos que cito. Las medidas (tamaños, contrastes, encabezados, códigos de estado) son las que observé. Aquí el negocio aparece como &ldquo;el negocio&rdquo; y su dominio como <code>ejemplo.mx</code>.</p>
+    </div>
+    <p class="lead">El sitio es la página de una herramienta de administración para pequeños negocios. Revisé la página principal y su aviso de privacidad el 11 de diciembre de 2026.</p>
+    <p class="note"><strong>Fuente:</strong> el sitio en vivo. El HTML publicado coincidía byte por byte con el código fuente local, así que cada hallazgo vale para ambos.</p>
+    <p class="cta-row"><a class="btn" href="index.html#paquetes">Quiero una auditoría así para mi página</a></p>
+  </div>
+</section>
+
+<section class="alt" id="resumen">
+  <div class="wrap">
+    <h2>Resumen ejecutivo</h2>
+    <ol class="plain">
+      <li>La página está bien hecha en lo técnico: HTTPS forzado, encabezados de seguridad completos, metadatos y datos estructurados correctos, y pesa solo 29.9 KB comprimida.</li>
+      <li>El mayor problema es de <strong>confianza y contacto</strong>: un producto que se usa por mensajería no ofrece en la página ningún botón de mensajería, correo ni teléfono visible, y no dice quién está detrás.</li>
+      <li>La página principal y el aviso de privacidad <strong>se contradicen</strong>: la primera promete que no hay que instalar nada y que solo el usuario accede a sus datos, mientras el aviso describe una aplicación móvil y servicios de modelos de lenguaje de un proveedor externo que procesan los mensajes.</li>
+      <li>El contenido indexable es delgado (≈660 palabras visibles) porque tres secciones están ocultas dentro de un comentario HTML. Eso limita el posicionamiento en búsquedas como &ldquo;llevar las cuentas de mi negocio&rdquo;.</li>
+      <li>El dominio no publica SPF ni DMARC, así que cualquiera puede mandar correos que aparenten venir de él. Corregirlo toma 10 minutos.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="hallazgos">
+  <div class="wrap">
+    <h2>Tabla de hallazgos priorizados</h2>
+    <p class="note">Esfuerzo: <strong>B</strong> = menos de 1 hora · <strong>M</strong> = de 1 hora a 1 día · <strong>A</strong> = más de 1 día. En pantallas angostas cada hallazgo se muestra como tarjeta; en pantallas anchas, la tabla se desplaza horizontalmente si hace falta.</p>
+    <div class="tw" role="region" aria-label="Tabla de hallazgos priorizados, desplazable horizontalmente" tabindex="0">
+      <table>
+        <thead>
+          <tr><th scope="col">ID</th><th scope="col">Área</th><th scope="col">Hallazgo</th><th scope="col">Evidencia (observada)</th><th scope="col">Impacto</th><th scope="col">Esfuerzo</th><th scope="col">Corrección recomendada</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>H1</td><td data-l="Área">UX / confianza</td><td data-l="Hallazgo">No hay ningún canal de contacto visible en la página</td><td data-l="Evidencia (observada)">El enlace para escribir por mensajería existe en el HTML, pero un script lo oculta mientras una bandera interna está desactivada. El pie de página solo muestra el nombre del negocio y el enlace al aviso de privacidad. No hay correo ni teléfono en la página principal.</td><td data-l="Impacto"><span class="pill">Alto</span></td><td data-l="Esfuerzo">B–M</td><td data-l="Corrección recomendada">Mostrar un canal real: el botón de mensajería en cuanto el número esté activo y, mientras tanto, un correo del dominio en el pie de página y en las preguntas frecuentes.</td></tr>
+          <tr><td>H2</td><td data-l="Área">Contenido / privacidad</td><td data-l="Hallazgo">La página principal contradice al aviso de privacidad</td><td data-l="Evidencia (observada)">Página: afirma que no se instala nada y que solo el usuario tiene acceso a sus registros. Aviso (secciones 2 y 4): menciona una aplicación móvil, su tienda de distribución y modelos de lenguaje de un proveedor de nube que interpretan los mensajes del usuario.</td><td data-l="Impacto"><span class="pill">Alto</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Alinear los textos. Si el piloto es solo por mensajería, decirlo en el aviso y separar la sección de la aplicación. Cambiar la frase de acceso exclusivo por algo verificable, por ejemplo: &ldquo;solo tú y los sistemas que procesan tus mensajes por nuestra cuenta&rdquo;.</td></tr>
+          <tr><td>H3</td><td data-l="Área">UX / confianza</td><td data-l="Hallazgo">No se dice quién está detrás ni hay prueba social</td><td data-l="Evidencia (observada)">No hay testimonios, cifras de usuarios, logotipos de clientes ni sección de &ldquo;quiénes somos&rdquo;. Los únicos sellos son de infraestructura de terceros. El responsable solo aparece en el aviso de privacidad.</td><td data-l="Impacto"><span class="pill">Alto</span></td><td data-l="Esfuerzo">M</td><td data-l="Corrección recomendada">Agregar un bloque breve con el nombre de la empresa o del fundador, la ciudad y 2 o 3 testimonios reales del piloto con su giro.</td></tr>
+          <tr><td>H4</td><td data-l="Área">SEO de contenido</td><td data-l="Hallazgo">El contenido indexable es delgado y está poco orientado a búsquedas</td><td data-l="Evidencia (observada)">≈664 palabras visibles en <code>&lt;main&gt;</code>. Tres secciones (funcionamiento, saldo disponible y funciones incluidas) están dentro de un comentario HTML, así que Google no las ve. Las palabras &ldquo;contabilidad&rdquo; y &ldquo;control&rdquo; aparecen una vez cada una.</td><td data-l="Impacto"><span class="pill">Medio</span></td><td data-l="Esfuerzo">M</td><td data-l="Corrección recomendada">Restaurar una versión corta de la sección de funciones con frases que la gente busca, como &ldquo;llevar las cuentas de mi negocio&rdquo;, &ldquo;control de ventas y gastos&rdquo; o &ldquo;cuánto gané hoy&rdquo;.</td></tr>
+          <tr><td>H5</td><td data-l="Área">SEO de contenido</td><td data-l="Hallazgo">El H1 no menciona el negocio ni la tarea</td><td data-l="Evidencia (observada)">El H1 es una frase de estilo, sin la palabra clave principal. El <code>&lt;title&gt;</code> sí menciona las cuentas del negocio.</td><td data-l="Impacto"><span class="pill">Medio</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Reescribirlo para que diga qué hace el producto con las palabras del cliente, conservando el tono actual.</td></tr>
+          <tr><td>H6</td><td data-l="Área">UX</td><td data-l="Hallazgo">En escritorio, el formulario queda debajo del primer pantallazo</td><td data-l="Evidencia (observada)">Captura a 1366×800: la tarjeta del formulario empieza en y≈680 px y el campo del número no se ve sin desplazarse. En móvil (390×844) sí se ve.</td><td data-l="Impacto"><span class="pill">Medio</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Reducir el tamaño del H1 en escritorio (hoy ocupa ≈330 px de alto) o poner el formulario a un lado del texto a partir de 1000 px.</td></tr>
+          <tr><td>H7</td><td data-l="Área">Privacidad (LFPDPPP)</td><td data-l="Hallazgo">El consentimiento junta las finalidades necesarias con las adicionales</td><td data-l="Evidencia (observada)">El formulario solo dice que, al enviar, la persona acepta el aviso. En la sección 3 del aviso, las finalidades adicionales (estadística y comunicaciones promocionales) solo se rechazan después, por correo o por mensajería.</td><td data-l="Impacto"><span class="pill">Medio</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Agregar una casilla <strong>sin marcar</strong> para recibir noticias, de modo que la persona pueda negarse antes de enviar. Validar la redacción con un abogado.</td></tr>
+          <tr><td>H8</td><td data-l="Área">Seguridad</td><td data-l="Hallazgo">El dominio se puede suplantar por correo</td><td data-l="Evidencia (observada)">La consulta DNS de tipo TXT no devuelve registro SPF (solo verificaciones de dos plataformas de terceros). El registro <code>_dmarc</code> no existe. Tampoco hay registro MX ni CAA.</td><td data-l="Impacto"><span class="pill">Medio</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Si el dominio no envía correo, publicar <code>v=spf1 -all</code> y un registro <code>_dmarc</code> con <code>v=DMARC1; p=reject</code>. Cuando se use correo del dominio, ajustar el SPF a ese proveedor. Opcional: CAA limitado a la autoridad certificadora en uso.</td></tr>
+          <tr><td>H9</td><td data-l="Área">Privacidad / confianza</td><td data-l="Hallazgo">Los derechos ARCO se atienden en un correo personal de un proveedor genérico</td><td data-l="Evidencia (observada)">Todos los contactos del aviso (secciones 1, 3, 5 y 6) apuntan a una cuenta personal de un proveedor de correo gratuito, no a una dirección del dominio del negocio.</td><td data-l="Impacto"><span class="pill">Medio</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Crear un buzón de privacidad en el dominio (requiere MX, ver H8) y usarlo en el aviso y en la página.</td></tr>
+          <tr><td>H10</td><td data-l="Área">UX / contenido</td><td data-l="Hallazgo">El precio se presenta como &ldquo;estimado&rdquo;</td><td data-l="Evidencia (observada)">Junto al precio mensual aparece una leyenda de precio estimado, con IVA incluido y primer mes gratuito.</td><td data-l="Impacto"><span class="pill">Medio</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Si el precio ya está decidido, quitar la palabra &ldquo;estimado&rdquo;. Si no, decir &ldquo;precio al terminar el piloto&rdquo;.</td></tr>
+          <tr><td>H11</td><td data-l="Área">UX / contenido</td><td data-l="Hallazgo">Promesas mezcladas sobre cuándo empezar</td><td data-l="Evidencia (observada)">Las preguntas frecuentes dicen que se puede comenzar el mismo día, una insignia habla de cupo limitado y el aviso (sección 3) dice que se contactará a la persona cuando haya lugar.</td><td data-l="Impacto"><span class="pill">Bajo</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Unificar en una sola promesa, por ejemplo: &ldquo;Te escribimos en menos de 24 horas para confirmar tu lugar&rdquo;.</td></tr>
+          <tr><td>H12</td><td data-l="Área">Seguridad</td><td data-l="Hallazgo">La CSP permite scripts en línea</td><td data-l="Evidencia (observada)"><code>script-src 'self' 'unsafe-inline'</code>. La página usa 3 bloques <code>&lt;script&gt;</code> en línea.</td><td data-l="Impacto"><span class="pill">Bajo</span></td><td data-l="Esfuerzo">M</td><td data-l="Corrección recomendada">Pasar los scripts a un archivo <code>.js</code> o usar hashes <code>sha256-…</code> en la CSP y quitar <code>'unsafe-inline'</code>.</td></tr>
+          <tr><td>H13</td><td data-l="Área">SEO técnico</td><td data-l="Hallazgo">El video que se declara en metadatos es el más pesado</td><td data-l="Evidencia (observada)">Los metadatos Open Graph y <code>VideoObject</code> apuntan a un archivo de 7.4 MB, pero la página reproduce variantes de 0.9, 1.5 y 2.4 MB. La duración declarada difiere en un segundo de la que dice el texto visible.</td><td data-l="Impacto"><span class="pill">Bajo</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Apuntar ambos metadatos a la variante de mayor calidad realmente usada y corregir la duración.</td></tr>
+          <tr><td>H14</td><td data-l="Área">SEO técnico</td><td data-l="Hallazgo">Fecha desactualizada en el sitemap y favicon ausente en la raíz</td><td data-l="Evidencia (observada)">El <code>lastmod</code> del aviso de privacidad en <code>sitemap.xml</code> es anterior al <code>last-modified</code> que responde el servidor. <code>/favicon.ico</code> responde 404 (el favicon real está en otra carpeta).</td><td data-l="Impacto"><span class="pill">Bajo</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Actualizar el <code>lastmod</code> en cada despliegue y copiar el favicon a la raíz.</td></tr>
+          <tr><td>H15</td><td data-l="Área">Seguridad / transparencia</td><td data-l="Hallazgo">Notas internas publicadas en el HTML</td><td data-l="Evidencia (observada)">Un comentario de trabajo y ≈5.7 KB de secciones comentadas se envían a cada visitante. No hay <code>/.well-known/security.txt</code> (404).</td><td data-l="Impacto"><span class="pill">Bajo</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Quitar el bloque comentado del archivo publicado y agregar un <code>security.txt</code> con un contacto.</td></tr>
+          <tr><td>H16</td><td data-l="Área">Privacidad (LFPDPPP)</td><td data-l="Hallazgo">La autoridad de protección de datos no se nombra</td><td data-l="Evidencia (observada)">La sección 5 del aviso dice solo que la persona puede acudir a &ldquo;la autoridad competente&rdquo;.</td><td data-l="Impacto"><span class="pill">Bajo</span></td><td data-l="Esfuerzo">B</td><td data-l="Corrección recomendada">Nombrar a la autoridad vigente tras la reforma de 2025 (según mi entendimiento, la Secretaría Anticorrupción y Buen Gobierno). Confirmarlo con un abogado.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="top5">
+  <div class="wrap">
+    <h2>Las 5 correcciones de mayor impacto</h2>
+    <ol class="plain">
+      <li><strong>Mostrar un contacto real (H1).</strong> En el pie de página, agregar un correo del dominio (una vez creado el buzón). Cuando el número de mensajería esté verificado, activar la bandera que hoy oculta el enlace para que reaparezca el botón. Un producto que vive en una app de mensajes y no deja escribir por ella genera desconfianza justo antes de pedir el número.</li>
+      <li><strong>Alinear la página con el aviso (H2).</strong> Elegir una sola historia y aplicarla en ambos lados. Si hoy solo existe la vía por mensajería, mover la parte de la aplicación móvil del aviso a una sección &ldquo;próximamente&rdquo;. En las preguntas frecuentes, cambiar la frase de acceso exclusivo por una verificable: los registros se guardan cifrados, solo la persona puede consultarlos y los procesan únicamente los sistemas que dan el servicio.</li>
+      <li><strong>Agregar confianza humana (H3).</strong> Debajo del formulario, poner un bloque con &ldquo;Hecho en [ciudad] por [nombre]&rdquo;, una foto y 2 o 3 frases reales del piloto con nombre de pila y giro. No usar testimonios inventados.</li>
+      <li><strong>Recuperar contenido para Google (H4 + H5).</strong> Reescribir el H1 con la palabra clave principal y restaurar la sección de funciones (4 tarjetas, ≈120 palabras). En los textos, mencionar los giros que ya aparecen en la encuesta del propio negocio.</li>
+      <li><strong>Cerrar la suplantación por correo (H8).</strong> En el panel DNS, agregar el TXT del dominio con <code>v=spf1 -all</code> y el TXT de <code>_dmarc</code> con <code>v=DMARC1; p=reject; adkim=s; aspf=s</code>. La página promete que nunca pedirá contraseñas ni pagos por mensaje, y estos registros impiden que un tercero envíe correos falsos a nombre del negocio.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="bien">
+  <div class="wrap">
+    <h2>Lo que ya está bien</h2>
+    <ul class="plain">
+      <li><strong>HTTPS y encabezados:</strong> <code>http://</code> y <code>www</code> redirigen con 301 a la versión HTTPS. HSTS de 2 años con <code>includeSubDomains</code>, CSP con <code>frame-ancestors 'none'</code>, <code>object-src 'none'</code> y <code>form-action 'self'</code>, más <code>X-Frame-Options: DENY</code>, <code>nosniff</code>, <code>Referrer-Policy</code> y <code>Permissions-Policy</code> restrictivas.</li>
+      <li><strong>Sin rastreadores de terceros:</strong> la CSP solo permite el propio dominio. La medición es propia y sin cookies, y el aviso la describe con detalle (sección 7).</li>
+      <li><strong>Metadatos completos:</strong> <code>lang="es-MX"</code>, canonical, título de 56 caracteres, descripción de 135, Open Graph con imagen de 1200×630, Twitter Card, y JSON-LD <code>Organization</code>, <code>WebSite</code>, <code>VideoObject</code> y <code>FAQPage</code> válidos en su estructura. <code>robots.txt</code> y <code>sitemap.xml</code> correctos, y página 404 personalizada.</li>
+      <li><strong>Ligera:</strong> 111 KB de HTML que viajan como 29.9 KB con Brotli. Usa fuentes del sistema, sin descargas de fuentes. El video carga bajo demanda y elige 360p, 540p o 720p según la señal.</li>
+      <li><strong>Formulario cuidadoso:</strong> etiqueta visible, <code>inputmode="numeric"</code>, contador de dígitos faltantes, errores claros en español con <code>role="alert"</code>, campo trampa contra bots, enlace al aviso junto al botón y una promesa clara de que no hay tarjeta, instalación ni llamadas.</li>
+      <li><strong>Accesibilidad básica:</strong> contraste medido de 8.1:1 en el texto principal y 5.8:1 en el secundario (mínimo AA: 4.5:1). El video tiene subtítulos y la página respeta <code>prefers-reduced-motion</code>.</li>
+      <li><strong>Aviso de privacidad completo:</strong> identifica al responsable con domicilio, separa las finalidades necesarias de las adicionales, lista a los encargados, explica los derechos ARCO y tres vías para borrar los datos, y lleva fecha de actualización.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="no-medido">
+  <div class="wrap">
+    <h2>No medido</h2>
+    <ul class="plain">
+      <li><strong>Core Web Vitals y puntaje de PageSpeed:</strong> la API pública de PageSpeed Insights respondió <code>429 Quota exceeded</code>. No hay cifras de LCP, CLS ni INP de laboratorio ni de campo.</li>
+      <li><strong>Comportamiento real del formulario y del servidor:</strong> por alcance, no envié el formulario. No verifiqué la limitación por IP, el manejo de duplicados, el cifrado en reposo ni el tiempo de respuesta prometido.</li>
+      <li><strong>Que el borrado de datos y los derechos ARCO funcionen en la práctica:</strong> solo leí el texto.</li>
+      <li><strong>Indexación real en Google:</strong> sin acceso a Search Console no sé qué páginas están indexadas ni con qué consultas aparecen.</li>
+      <li><strong>Accesibilidad completa:</strong> no hubo prueba con lector de pantalla ni navegación completa con teclado. El contraste solo lo calculé para los colores de texto principales.</li>
+      <li><strong>Validez legal del aviso:</strong> mis observaciones de LFPDPPP son técnicas y de buenas prácticas, no son opinión jurídica.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="wrap">
+    <h2>Método</h2>
+    <ul class="plain">
+      <li><strong>Fecha:</strong> 11 de diciembre de 2026, observación pasiva.</li>
+      <li><strong>Peticiones HTTP</strong> (<code>curl</code> con límite de tiempo) a la página principal, el aviso de privacidad, <code>robots.txt</code>, <code>sitemap.xml</code>, <code>favicon.ico</code> y <code>security.txt</code>, a los recursos enlazados desde la página (íconos, manifest, imagen OG, póster y videos) y a las variantes <code>http://</code> y <code>www</code>. Revisé los encabezados de respuesta y el tamaño comprimido con <code>Accept-Encoding: br</code>.</li>
+      <li><strong>DNS público</strong> (<code>dig</code>): registros NS, MX, TXT, <code>_dmarc</code> y CAA.</li>
+      <li><strong>Lectura del código fuente</strong> local, comparado byte por byte (<code>cmp</code>) con lo publicado.</li>
+      <li><strong>Capturas</strong> con Chrome sin interfaz a 390×844 (móvil) y 1366×800 (escritorio).</li>
+      <li><strong>Conteo de palabras</strong> visibles y cálculo de contraste WCAG con un script propio sobre el HTML.</li>
+      <li><strong>PageSpeed Insights API v5</strong> (estrategia móvil), con resultado 429 (ver &ldquo;No medido&rdquo;).</li>
+      <li><strong>No hice:</strong> envío de formularios, escaneo de puertos ni búsqueda de rutas no enlazadas.</li>
+    </ul>
+    <p class="cta-row"><a class="btn" href="index.html#paquetes">Quiero una auditoría así para mi página</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Informe de muestra anonimizado. Las revisiones técnicas de privacidad no son asesoría legal.</p>
+    <p>&copy; Bruno Orozco · Ciudad de México · <a href="index.html">Volver al inicio</a></p>
+  </div>
+</footer>
+</body>
+</html>
